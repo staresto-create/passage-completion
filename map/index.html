@@ -167,7 +167,7 @@ var LABELS = {"92年補考":"92 年學測補考","91年補考":"91 年學測補�
 var NOTES = {};
 var SITE = {catOrder:["字詞搭配","字彙選義","詞性判斷","同義呼應","代名詞／指示詞","句型結構","語意連貫"], load: function(){ return Promise.all([gj("../gsat/items.json"), gj("../zhikao/items.json")]).then(function(ds){ var out = []; [["學測",ds[0],"學測"],["指考",ds[1],"指考"]].forEach(function(p){ p[1].forEach(function(it){ var cats = (it.categories && it.categories.length) ? it.categories : ["未分類"]; var label = plain(it.year) !== null ? it.year.replace(/\s+/g,"").replace("年"," 年") + p[2] : (LABELS[it.year] || it.year); out.push({exam:p[0], rowKey:p[0] + "|" + it.year, rowLabel:label, rowNote:NOTES[it.year]||"", rowOrd:ordOf(it.year), rowHref:null, no:parseInt(it.blankNum,10), grp:String(it.passageId), rate:num(it.accuracyRate), disc:num(it.discrimination), cats:cats, tipCat:cats.join("、"), href:"../#q-" + it.id, id:it.id}); }); }); return out; }); }};
 
-var TIERS = [['hard','難：25% 以下'],['low','中：26–39%'],['mid','中：40–75%'],['easy','易：76% 以上'],['none','沒有答對率'],['special','特殊：鑑別度為負']];
+var TIERS = [['hard','難：25% 以下'],['low','中：26–39%'],['mid','中：40–75%'],['easy','易：76% 以上'],['none','沒有答對率'],['special','特殊（高分組反而答得差）']];
 function isNum(v){ return typeof v === 'number'; }
 function tierOf(it){ return baseTier(it); }
 function isSpecial(it){ return isNum(it.disc) && it.disc < 0; }
@@ -287,7 +287,7 @@ function renderRows(container, rows, sec){
       c.appendChild(el('span','p', isNum(it.rate) ? it.rate + '%' : '—'));
       var tip = r.label + ' 第 ' + it.no + ' 題 · ' + it.tipCat + ' · ' +
                 (isNum(it.rate) ? '答對率 ' + it.rate + '%' : '沒有官方答對率');
-      if (spc) tip += ' · 特殊：鑑別度為負';
+      if (spc) tip += ' · 特殊（高分組反而答得差）';
       if (isDone){ tip += ' · 你做過了'; var ck = el('span','ck','✓'); ck.setAttribute('aria-hidden','true'); c.appendChild(ck); }
       c.title = tip; c.setAttribute('aria-label', tip);
       grp.appendChild(c);
