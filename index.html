@@ -356,7 +356,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 </style>
 <style id="anti-copy">
 /* 防盜用措施（2026-10-14）：畫面浮水印、列印浮水印、頁尾授權聲明 */
-@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22240%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E6%96%87%E6%84%8F%E9%81%B8%E5%A1%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2Fpassage-completion%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
+@media screen{body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22460%22%20height%3D%22480%22%3E%3Cg%20transform%3D%22rotate%28-20%20230%20120%29%22%20font-family%3D%22Noto%20Sans%20TC%2Csans-serif%22%20fill%3D%22%23D9A400%22%20fill-opacity%3D%22.2%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22230%22%20y%3D%22112%22%20font-size%3D%2220%22%3E%E6%96%87%E6%84%8F%E9%81%B8%E5%A1%AB%3C%2Ftext%3E%3Ctext%20x%3D%22230%22%20y%3D%22140%22%20font-size%3D%2214%22%3Estaresto-create.github.io%2Fpassage-completion%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;}}
 @media print{body::after{content:"文意選填\A staresto-create.github.io/passage-completion\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:var(--foot-note);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
@@ -433,6 +433,53 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
   .pwBar, .sheet, .sheet-mask, .opanel{display:none !important;}
 }
 </style>
+<style id="ui-v2">
+@media screen{
+.unitbar .ubrow{gap:8px;}
+.unitbar a,.unitbar .cur{display:inline-flex;align-items:center;min-height:44px;padding:0 9px !important;border-radius:8px;border:1px solid var(--rule);background:var(--paper-card);color:var(--ink);font-size:14px;}
+body details.sh{background:var(--paper-card);border:1.5px solid var(--sage);}
+body details.sh>summary{background:var(--paper-card);color:var(--ink);}
+body details.sh .sh-sub{color:var(--ink-soft);font-size:14px;}
+body details.sh .sh-tag{border:1px solid var(--sage);color:var(--sage);background:var(--paper-card);font-size:14px;}
+body details.sh>summary::after{border-color:var(--sage);min-height:44px;}
+#u-start{box-shadow:none;}
+#u-start .big-btn{background:var(--crimson);border-color:var(--crimson);color:var(--paper-card);}
+@media (max-width:600px){.unitbar{margin-bottom:12px;}#u-start{padding-top:20px;}}
+@media (max-width:374px){.unitbar .ubrow{gap:6px;}.unitbar a,.unitbar .cur{padding:0 6px !important;}#u-start .big-btn{padding-left:6px;padding-right:6px;}}
+@media (max-width:359px){#u-start .big-btn{font-size:18px;letter-spacing:.02em;}}
+.map-entry{border:1px solid var(--rule);background:var(--paper-card);}
+.ui-more{margin:0 0 4px;}
+.ui-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14px;color:var(--link-crimson);}
+}
+@media print{.ui-more>summary{display:none !important;}.ui-more::details-content{display:block;content-visibility:visible;height:auto;}}
+@media screen{
+.unitbar .ubrow a,.unitbar .ubrow .cur{border-radius:8px;}
+#u-start .big-btn{box-shadow:none;font-size:18px;letter-spacing:.02em;padding-left:6px;padding-right:6px;}
+#u-start .ghost-btn{background:var(--paper-card);color:var(--ink);border:1px solid var(--rule);}
+}
+@media screen{
+#home #u-start .home-desc a[href="#u-range"]{color:var(--link-crimson) !important;}
+body button#u-start.big-btn{background:var(--crimson);border-color:var(--crimson);color:#fff;box-shadow:none;}
+}
+</style>
+<style id="ui-v3">
+@media screen{
+.unitbar{margin-top:14px;}
+.unitbar .ublab{flex:0 0 100%;border:0 !important;padding:0 !important;opacity:1;font-size:13px;color:var(--ink-soft);}
+.unitbar .ubrow + .ubrow{margin-top:14px;}
+.wrap a:where(:not([class]):not([style])){color:var(--link-crimson);}
+#u-start .home-desc a[href="#u-range"]{color:var(--link-crimson) !important;}
+#u-start .ord-more{margin-top:12px;}
+#u-start #passProg{margin:8px 0 0 !important;padding-left:0 !important;}
+#u-start .ghost-btn{border-color:var(--ink) !important;}
+header .sub{text-wrap:balance;}
+}
+@media screen and (max-width:359px){#u-start{padding-left:14px !important;padding-right:14px !important;}#u-start .big-btn{font-size:16px;letter-spacing:0;}}
+</style>
+<style id="ui-v4">
+@media screen{.unitbar a{color:var(--ink) !important;}#u-start .ui-more>summary{color:var(--ink) !important;}}
+@media screen and (max-width:359px){#u-start .ghost-btn{font-size:14px;padding-left:4px;padding-right:4px;}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -443,13 +490,10 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
   </header>
 
   <div id="homeView">
-    <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../JCEE-vocab-questions/howto.html">怎麼使用這個題庫</a><a href="../JCEE-vocab-questions/find.html">找功能</a></div><div class="ubrow"><span class="ublab">同一題庫</span><a href="hard/">歷屆最難的 19 題</a><a href="map/">題目地圖</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-hist">我的學習歷程</a><a href="#u-strat">作答前必看的戰術</a><a href="#u-range">選擇練習範圍</a><a href="#u-topic">篩選文章主題</a><a href="#adapt">改編練習</a></div><div class="ubnote">支援深色模式（夜間模式），會自動配合手機或電腦的外觀設定。</div></nav>
-    <div data-start-here></div>
+    
     <div class="card" id="u-start">
       <p class="home-lead">今天，先練一回。</p>
       <p class="home-desc" style="margin-bottom:10px;">不用設定，按下去就開始：文章由易到難，<span style="white-space:nowrap;">下一回</span>接著上一回出。</p>
-      <details class="ord-more"><summary>怎麼排順序？</summary><div>這裡只出歷屆試題。文章依<b>大考中心公布的全體考生答對率</b>由易到難排序（一篇的難易度，是這一篇各題答對率的平均，每篇 10 題）；沒有官方答對率的文章（學測 90 年、補考〔含指考 93 年補救考試〕、參考試卷與試辦考試）列在最後，列在最後不代表比較難，只是沒有答對率可以排。答對率是各年當屆考生的結果，學測和指考的考生不是同一群，選項數也不完全相同（指考 100 年起是 12 選 10），不同年度、不同考試只能大致比較。</div></details>
-      <p class="home-desc" style="margin:0 0 10px;">歷屆試題共 <b class="histP">56</b> 篇，其中 <b class="ratedP">45</b> 篇有大考中心公布的答對率，依平均答對率由易到難排好；其餘 <b class="noRateP">11</b> 篇沒有答對率，列在最後。</p>
       <div class="ord-field">
         <label id="topPLab">一回練幾篇？</label>
         <div class="seg" role="radiogroup" aria-labelledby="topPLab">
@@ -464,10 +508,15 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
         <button class="ghost-btn" onclick="startOrdered('rand')">隨機（<span class="topPn">1</span> 篇）</button>
       </div>
       <p class="btn-hint">由難到易：從平均答對率最低的文章開始。隨機：任意抽文章，空格會打散出題。</p>
-      <p class="home-desc" style="margin:12px 0 0;"><b>想自己指定年度、分類、難易度？</b><a href="#u-range" style="color:var(--sage); text-decoration:underline;" onclick="var e=document.getElementById('u-range'); if(e){e.scrollIntoView({behavior:'smooth',block:'start'});} return false;">請到下方的篩選區設定 ↓</a></p>
+      <details class="ord-more"><summary>「由易到難」怎麼排？</summary><div>這裡只出歷屆試題。文章依<b>大考中心公布的全體考生答對率</b>由易到難排序（一篇的難易度，是這一篇各題答對率的平均，每篇 10 題）；沒有官方答對率的文章（學測 90 年、補考〔含指考 93 年補救考試〕、參考試卷與試辦考試）列在最後，列在最後不代表比較難，只是沒有答對率可以排。答對率是各年當屆考生的結果，學測和指考的考生不是同一群，選項數也不完全相同（指考 100 年起是 12 選 10），不同年度、不同考試只能大致比較。</div></details>
+      <p class="home-desc" style="margin:0 0 10px;">歷屆試題共 <b class="histP">56</b> 篇，其中 <b class="ratedP">45</b> 篇有大考中心公布的答對率，依平均答對率由易到難排好；其餘 <b class="noRateP">11</b> 篇沒有答對率，列在最後。</p>
+      <p class="home-desc" style="margin:12px 0 0;"><b>想自己指定年份、分類、難易度？</b><a href="#u-range" style="color:var(--sage); text-decoration:underline;" onclick="var e=document.getElementById('u-range'); if(e){e.scrollIntoView({behavior:'smooth',block:'start'});} return false;">請到下方的篩選區設定 ↓</a></p>
       <div id="progressHost" style="margin-top:12px;"></div>
       <p class="home-desc" id="passProg" style="margin:-6px 0 0; padding-left:14px; font-size:13px;"></p>
     </div>
+    <nav class="unitbar" id="unitbar" aria-label="本頁單元"><div class="ubrow"><span class="ublab">第一次使用？</span><a href="../JCEE-vocab-questions/howto.html">怎麼使用這個題庫</a><a href="../JCEE-vocab-questions/find.html">找功能</a></div><div class="ubrow"><span class="ublab">同一題庫</span><a href="hard/">歷屆最難的 19 題</a><a href="map/">題目地圖</a></div><div class="ubrow"><span class="ublab">本頁單元</span><a href="#u-start">開始練習</a><a href="#u-hist">我的學習歷程</a><a href="#u-strat">作答前必看的戰術</a><a href="#u-range">選擇練習範圍</a><a href="#u-topic">篩選文章主題</a><a href="#adapt">改編練習</a></div><div class="ubnote">支援深色模式（夜間模式），會自動配合手機或電腦的外觀設定。</div></nav>
+    <div data-start-here id="start-here"></div>
+    <script>if(/[?&]start=([abcd])(?:&|#|$)/.test(location.search)&&!location.hash)document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){document.getElementById('start-here').scrollIntoView();},0);});</script>
     <p class="home-desc print-note" style="margin:0 0 14px"><b>想用紙本練習？</b>進到題目畫面後，按最上方的「🖨️ 列印成考卷」，印出來就是考卷：空格留白，不含答案、解析和提示。手機和電腦都能印（也可以存成 PDF）。</p>
     <div class="card">
       <div class="home-lead">開始練習前</div>
@@ -671,7 +720,8 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
         <span class="strategy-toggle" style="margin-top:12px;" onclick="var m=document.getElementById('ceecGoalBody'); m.style.display = m.style.display==='none' ? 'block' : 'none';">📋 展開／收合：看官方測驗目標</span>
       </div>
 
-      <div class="mode-grid" id="u-range">
+      <div id="pick">
+<div class="mode-grid" id="u-range">
         <div class="mode-card active" id="modeSingleCard" onclick="setMode('single')">
           <div class="m-name">單題模式</div>
           <div class="m-desc">一次只做一個空格，依「單題模式七類分類」篩選練習，作答後立即看答案與解析。</div>
@@ -699,7 +749,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
       <div id="singleControls">
         <div class="sec-title">依考別篩選<span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px; margin-left:6px;">（可複選，不選則三種都練）</span></div>
         <div class="cat-grid" id="examGrid"></div>
-        <div class="sec-title">依年度篩選<span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px; margin-left:6px;">（可複選，不選則不限年度）</span></div>
+        <div class="sec-title">依年份篩選<span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px; margin-left:6px;">（可複選，不選則不限年份）</span></div>
         <div class="cat-grid" id="singleYearGrid"></div>
         <div class="sec-title">依單題模式分類篩選<span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px; margin-left:6px;">（可複選，不選則不限分類）</span></div>
         <div class="cat-grid" id="catGrid"></div>
@@ -752,6 +802,7 @@ function kkOpt(w){ w = String(w == null ? '' : w).trim(); return (window.KK && w
       <div class="row startRow" style="margin-top:16px;">
         <button class="big-btn" style="margin-top:0;" id="startBtn" onclick="startPractice()">開始練習</button>
       </div>
+</div>
     </div>
   </div>
 
@@ -2325,6 +2376,9 @@ try{ var hh0 = document.getElementById('homeView'); if(history.state && history.
         if(!hide) bg();
         to.hidden=hide;
       }).observe(bar);
+      var tick=false;
+      var sync=function(){tick=false;var r=bar.getBoundingClientRect();var hide=!(r.height>0&&r.bottom<=0);if(!hide)bg();to.hidden=hide;};
+      window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(sync);}},{passive:true});
     }
   }
 })();
