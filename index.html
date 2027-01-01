@@ -536,7 +536,7 @@ header .sub{text-wrap:balance;}
       <div class="stats-box" id="statsBox"></div>
       <div class="stats-actions">
         <button class="link-btn" onclick="startWrongBook()">📕 只練錯題本（<span id="wrongCount">0</span>題）</button>
-        <button class="link-btn" onclick="showHistoryDetail()">📊 查看詳細記錄</button>
+        <button class="link-btn" onclick="showHistoryDetail()">📊 查看詳細紀錄</button>
         <button class="link-btn" onclick="clearHistory()">清除學習歷程統計</button>
         <button class="link-btn" onclick="clearWrongBook()">清除錯題本</button>
       </div>
@@ -818,14 +818,14 @@ header .sub{text-wrap:balance;}
   <div id="historyView" style="display:none;">
     <span class="backLink" onclick="goHome()">← 回選單</span>
     <div class="card">
-      <div class="home-lead">學習歷程詳細記錄</div>
+      <div class="home-lead">學習歷程詳細紀錄</div>
       <div id="histOverall" style="text-align:center; margin:16px 0;"></div>
       <div class="sec-title">各分類表現</div>
       <div id="histByCategory"></div>
       <div class="sec-title">各線索範圍表現</div>
       <div id="histBySpan"></div>
       <div class="span-legend">題數少的時候比率會跳動得很厲害，累積幾十題以後再看比較準。三個範圍的題數本來就不平均（學測 310 題中，句內 271、跨句 33、篇章 6；指考 250 題中，句內 218、跨句 30、篇章 2），比率低不一定代表你弱，先看分母。</div>
-      <div class="sec-title">最近作答記錄</div>
+      <div class="sec-title">最近作答紀錄</div>
       <div id="histRecent"></div>
     </div>
   </div>
@@ -1827,10 +1827,10 @@ function showHistoryDetail(){
     spanHtml += `<div class="year-item"><span>${sp}</span><span class="cnt">${st.correct}/${st.total}（${r}%）</span></div>`;
   });
   document.getElementById('histBySpan').innerHTML = `<div class="year-list">${spanHtml}</div>`;
-  // 最近作答記錄
+  // 最近作答紀錄
   const recent = hist.slice(-20).reverse();
   let recHtml = '';
-  if(recent.length===0){ recHtml = '<div class="year-item">尚無作答記錄</div>'; }
+  if(recent.length===0){ recHtml = '<div class="year-item">尚無作答紀錄</div>'; }
   recent.forEach(h => {
     const it = ITEMS.find(x=>x.id===h.id);
     const label = it ? `${SPECIAL_YEAR_LABELS[it.year]||it.year} 第${it.blankNum}題` : escapeHtml(h.id);
