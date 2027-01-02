@@ -360,6 +360,7 @@ details[open]:not(.sh) > summary::after{content:"－ 收合" !important;}
 @media print{body::after{content:"文意選填\A staresto-create.github.io/passage-completion\A 免費資源，請勿販售";white-space:pre;position:fixed;top:42%;left:0;right:0;text-align:center;transform:rotate(-25deg);font-family:"Noto Sans TC",sans-serif;font-size:26pt;line-height:1.7;color:#c8c8c8;z-index:2147483000;pointer-events:none;}}
 .cc-note{font-size:12px;line-height:1.8;color:var(--foot-note);margin:12px auto;max-width:60em;padding:0 1em;}.cc-note a{color:inherit;}
 </style>
+<script src="https://staresto-create.github.io/JCEE-vocab-questions/fav.js?v=20270102c" data-quiz></script>
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/speaker.js"></script>
 <script src="https://staresto-create.github.io/JCEE-vocab-questions/kk.js"></script>
 <script>
@@ -493,6 +494,8 @@ header .sub{text-wrap:balance;}
     
     <div class="card" id="u-start">
       <p class="home-lead">今天，先練一回。</p>
+      <p class="noPrint" id="favTip" hidden style="font-size:14px;line-height:1.7;margin:0 0 12px">⭐ <b>新功能</b>：遇到不熟的題目，作答後按「☆ 考前再看」就能收藏。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/review.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--link-crimson);font-weight:700">我的考前再看 →</a></p>
+      <script>window.addEventListener('DOMContentLoaded',function(){if(window.SCFav)document.getElementById('favTip').hidden=false;});</script>
       <p class="home-desc" style="margin-bottom:10px;">不用設定，按下去就開始：文章由易到難，<span style="white-space:nowrap;">下一回</span>接著上一回出。</p>
       <div class="ord-field">
         <label id="topPLab">一回練幾篇？</label>
@@ -839,6 +842,7 @@ header .sub{text-wrap:balance;}
       <div class="round-sub" id="roundSub"></div>
       <ul class="round-list" id="roundList"></ul>
       <p class="round-prog" id="roundProg"></p>
+      <p class="noPrint" id="roundFav" hidden style="font-size:13px;line-height:1.7;text-align:center">下一回練習歷屆試題時，作答後按「☆ 考前再看」，就能收藏考前想再看的題目。<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/review.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--link-crimson);font-weight:700">我的考前再看 →</a></p>
       <button class="big-btn" id="roundNextBtn" style="display:none;" onclick="if(rctx && rctx.next) rctx.next()">接著練下一回</button>
       <div class="next-row">
         <button class="ghost-btn" id="roundWrongBtn" style="display:none; white-space:nowrap;" onclick="startWrongBook()">📕 練錯題本</button>
@@ -1128,6 +1132,7 @@ function showRoundResult(){
   const nb = document.getElementById('roundNextBtn');
   if(c.next && !c.all){ nb.style.display = 'block'; nb.textContent = c.mode === 'rand' ? (c.nP === 1 ? '再練一篇（隨機）' : '再練一回（隨機）') : (c.nP === 1 ? '接著練下一篇（' : '接著練下一回（') + orderName(c.mode) + '）'; }
   else nb.style.display = 'none';
+  document.getElementById('roundFav').hidden = !window.SCFav;
   showView('round');
   try{ document.getElementById('roundHead').focus({preventScroll:true}); }catch(e){}
   try{ window.scrollTo(0, 0); }catch(e){}
@@ -2033,6 +2038,32 @@ function answerSingle(letter){
       ${grpBoxHtml(it, true)}
     </div>`;
   showClues(it);
+  if(window.SCFav && favOk(it)){
+    const fb = document.querySelector('#fbBox .feedback'), slot = document.createElement('div');
+    slot.className = 'noPrint'; slot.style.margin = '6px 0';
+    slot.appendChild(SCFav.button('passage', favData(it), !rctx));
+    const note = document.createElement('small'); note.style.cssText = 'display:block;opacity:.8;font-size:12px;line-height:1.6'; note.textContent = SCFav.note;
+    slot.appendChild(note);
+    const sp = fb.querySelector('.exp'); fb.insertBefore(slot, sp);
+  }
+}
+/* 考前再看：只收歷屆試題（改編練習不收） */
+function favOk(it){ return examOf(it) !== '改編練習'; }
+function favData(it){
+  const p = PASSAGES[it.passageId];
+  let s = '';
+  for(const para of p.paras){
+    if(!para.segs.some(g => g[1]==='blank' && String(g[0])===String(it.blankNum))) continue;
+    para.segs.forEach(g => { s += g[1]==='blank' ? '['+g[0]+']' : g[0]; });
+    break;
+  }
+  const r = clueSentences(s).find(x => s.slice(x[0], x[1]).indexOf('['+it.blankNum+']') >= 0);
+  const stem = (r ? s.slice(r[0], r[1]) : s).trim()
+    .replace(/\[(\d+)\]/g, (m, n) => n === String(it.blankNum) ? '___('+n+')___' : '___').replace(/\s+/g, ' ').replace(/___ (?=[.,;:!?])/g, '___');
+  const note = [it.gloss ? '中譯：' + it.gloss : '', it.collocation ? '字詞搭配：' + it.collocation : ''].filter(Boolean).join('　').replace(/`/g, '');
+  return { id: it.id,
+    w: (SPECIAL_YEAR_LABELS[p.year] || parseInt(p.year, 10) + ' 年' + p.exam) + ' 第 ' + it.blankNum + ' 題',
+    g: stem, a: '(' + it.answer + ') ' + it.options[it.answer], n: note };
 }
 function nextSingle(){
   singleIdx++;
@@ -2065,6 +2096,7 @@ function renderFull(pid){
   <div class="passage-text ${hintsOn?'':'hints-off'}" id="passageText"></div>
   <div style="text-align:center; margin:22px 0;">
     <button class="grade-btn" id="gradeBtn" onclick="gradeFullPassage()">送出批改<span class="gb-count" id="gbCount"></span></button>
+    ${window.SCFav && items.some(favOk) ? '<div class="noPrint" style="font-size:12.5px; color:var(--ink-soft); line-height:1.8; margin-top:8px;">送出後，每一題都可以按「☆ 考前再看」收藏。</div>' : ''}
     <div style="font-size:11.5px; color:var(--ink-soft); margin-top:8px;">全部填完再送出，中途不會公布正解，也沒有聲音；送出後才有喇叭和 KK，並會顯示${p.exam === '改編練習' ? '' : '官方答對率與'}逐題檢討，並附逐格解析、全文主旨與全文中譯。</div>
   </div>
   <div id="gradeResult"></div>`;
@@ -2268,6 +2300,7 @@ function gradeFullPassage(){
       <div class="rv-bd"><b>${it.options[it.answer]}</b>${kkOpt(it.options[it.answer])}${window.SPK?SPK.html(it.options[it.answer],true):''}　${it.gloss||''}<br>
         <span class="rv-col">字詞搭配：${it.collocation||'—'}</span><br>${expInline(it.explanation)}</div>
       ${readMoreHtml(it)}
+      <div class="noPrint favSlot" data-fav="${it.id}"></div>
       ${clueReviewHtml(it)}
       ${ctxBoxHtml(it)}
       ${pd}
@@ -2285,6 +2318,7 @@ function gradeFullPassage(){
     box += `<div class="feedback" style="border-left:3px solid var(--crimson);">
       <b>⚠ 優先檢討</b>：以下題目全體考生答對率偏高，屬於「本來該拿到」的分數<ul style="margin:6px 0 0 18px;">${priority}</ul></div>`;
   }
+  if(window.SCFav && items.some(favOk)) box += '<div class="noPrint" style="font-size:13px;line-height:1.7;margin-bottom:12px">不論對錯，考前想再看的題目，都可以按各題裡的「☆ 考前再看」收藏。' + (rctx ? '' : '<br><a href="https://staresto-create.github.io/JCEE-vocab-questions/review.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--link-crimson);font-weight:700">我的考前再看 →</a>') + '<small style="display:block;opacity:.8">' + escapeHtml(SCFav.note) + '</small></div>';
   box += `<div class="rv-list">${review}</div>`;
   const pg = PASSAGES[window.__lastPid] || {};
   if(pg.thesis || pg.thesisExplain){
@@ -2307,6 +2341,10 @@ function gradeFullPassage(){
   document.getElementById('practiceBody').classList.add('isGraded');
   document.getElementById('gradeBtn').style.display = 'none';
   document.getElementById('gradeResult').innerHTML = box;
+  if(window.SCFav) document.querySelectorAll('#gradeResult .favSlot').forEach(el => {
+    const it = items.find(x => x.id === el.dataset.fav);
+    if(it && favOk(it)) el.appendChild(SCFav.button('passage', favData(it)));
+  });
   renderPassageText(PASSAGES[window.__lastPid], window.__lastItems);
   const nb = document.getElementById('fullNextBtn'); if(nb) nb.style.display = '';
   const bar = document.getElementById('progBar'); if(bar) bar.style.width = '100%';
